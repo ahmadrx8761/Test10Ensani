@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+    <meta charset="UTF-8">
+    <title>مسابقات</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html">خانه</a>
+        <a href="register.html">ثبت‌نام</a>
+    </nav>
+
+    <div id="toast"></div>
+
+    <section class="box" id="content"></section>
+
+    <script>
+        const registered = localStorage.getItem("registered");
+        const lesson = localStorage.getItem("selectedLesson");
+        const box = document.getElementById("content");
+        const toast = document.getElementById("toast");
+
+        const names = {
+            logic: "منطق",
+            math: "ریاضی",
+            history: "تاریخ",
+            persian: "فارسی",
+            english: "انگلیسی",
+            science: "علوم و فنون"
+        };
+
+        if (!registered) {
+            toast.innerText = "اول ثبت‌ نام کن";
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 3000);
+            box.innerHTML = "<h2>دسترسی نداری</h2>";
+        } else {
+            box.innerHTML = `
+    <h2>آزمون ${names[lesson]}</h2>
+    <button onclick="start()">شروع آزمون</button>
+  `;
+        }
+
+        function start() {
+            location.href = "quiz.html?subject=" + lesson;
+        }
+    </script>
+
+</body>
+
+</html>

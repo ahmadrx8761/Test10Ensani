@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>سامانه آزمون دهم انسانی</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+
+<button class="theme-toggle" onclick="toggleTheme()">🌙 / ☀️</button>
+
+<div class="hero">
+  <h1>به سامانه آزمون آنلاین خوش آمدید</h1>
+  <p>
+    به سایت دانیال خوش آمدید.  
+    این سامانه برای کمک‌درسی دانش‌آموزان پایه دهم انسانی طراحی شده است.  
+    شما می‌توانید با انتخاب درس مورد نظر خود،  
+    در آزمون‌های تستی استاندارد شرکت کنید،  
+    سطح علمی خود را بسنجید،  
+    نقاط ضعف خود را شناسایی کنید  
+    و با تمرین مستمر، عملکرد بهتری در امتحانات داشته باشید.  
+    ابتدا درس مورد نظر را انتخاب کرده  
+    و سپس آزمون را شروع کنید.
+  </p>
+
+  <select id="lesson">
+    <option value="">انتخاب درس</option>
+    <option value="math">ریاضی</option>
+    <option value="logic">منطق</option>
+    <option value="history">تاریخ</option>
+    <option value="persian">فارسی</option>
+    <option value="english">انگلیسی</option>
+    <option value="science">علوم و فنون</option>
+  </select>
+
+  <button onclick="startQuiz()">شروع آزمون</button>
+
+  <footer>
+    سازنده سایت: <b>دانیال کناررودی</b><br>
+    مدرسه شاهد فرهنگیان امیدیه
+  </footer>
+</div>
+
+<script>
+function startQuiz(){
+  const lesson = document.getElementById("lesson").value;
+  if(!lesson){
+    alert("اول درس رو انتخاب کن");
+    return;
+  }
+  localStorage.setItem("selectedLesson", lesson);
+  window.location.href = "quiz.html?subject=" + lesson;
+}
+
+function toggleTheme(){
+  document.body.classList.toggle("light");
+  document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
