@@ -138,17 +138,7 @@ function checkAnswer(choice, btn) {
   const q = quiz[index];
   const fb = document.getElementById("feedback");
 
-  if (choice === q.a) {
-    btn.classList.add("correct");
-    fb.innerText = "✅ درست";
-    score++;
-  } else {
-    btn.classList.add("wrong");
-    fb.innerText = "❌ غلط";
-    document.querySelectorAll(".option").forEach((b, i) => {
-      if (i === q.a) b.classList.add("correct");
-    });
-  }
+
 
   used.push(q.q);
 
@@ -157,5 +147,6 @@ function checkAnswer(choice, btn) {
     showQuestion();
   }, 1000);
 }
+
 
 showQuestion();
